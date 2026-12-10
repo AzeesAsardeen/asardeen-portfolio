@@ -1233,6 +1233,16 @@ body[data-theme="dark"] .brand-rays {
   font-size: 0.9375rem;
 }
 
+.company-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.company-link:hover {
+  color: var(--primary-hover);
+}
+
 .timeline-card > p {
   margin-top: 1rem;
   color: var(--text-muted);
@@ -2052,6 +2062,7 @@ a.certificate-card:hover {
 .nav-toggle:focus-visible,
 .theme-toggle:focus-visible,
 .btn:focus-visible,
+.company-link:focus-visible,
 .social-list a:focus-visible,
 .nav-link:focus-visible,
 .brand:focus-visible {
