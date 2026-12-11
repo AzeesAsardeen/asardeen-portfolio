@@ -212,6 +212,35 @@ const slugify = (value) =>
     .replace(/\s+/g, "-");
 
 const PROJECT_CONTENT = {
+  "cloud-pos": {
+    description:
+      "Cashiers can scan a barcode, take a cash payment and print a thermal or A4 receipt. Managers use the same sales and stock records to review branch performance and export reports.",
+    problem:
+      "Two cashiers can try to sell the last copy of a book at the same time. Checkout records the sale and deducts branch stock in a single database transaction, so a failed stock check also rolls back the sale.",
+    features: [
+      "JWT authentication and branch-scoped permissions govern access for six roles, including a read-only demo viewer. Audit logs record successful changes.",
+      "Staff can look up products by SKU, record stock movements, track customer requests and export branch stock or sales as CSV.",
+      "Text.lk delivers invoices and back-in-stock alerts. The integration normalizes phone numbers, retries failed requests, masks numbers in logs and supports dry runs."
+    ],
+    role:
+      "I built the React interface, Express API and Prisma data model. I tested checkout, database changes and role permissions manually and through the API, then automated end-to-end regression checks with Playwright.",
+    technicalWorkflow: [
+      "Develop against PostgreSQL locally with Docker Compose.",
+      "Run tests, lint checks and application builds in GitHub Actions before release.",
+      "Serve the Vite frontend from Vercel and the API from Render, with PostgreSQL hosted on Neon."
+    ],
+    techStack: ["React", "TypeScript", "Vite", "Node.js", "Express.js", "PostgreSQL", "Prisma", "JWT",
+      "Text.lk API", "Playwright", "Postman", "GitHub Actions", "Docker", "Neon", "Render", "Vercel"],
+    status: "Public read-only demo",
+    live: "https://pos-for-book-store-web.vercel.app/",
+    liveLabel: "Live demo",
+    github: "https://github.com/AsardeenAzees/POS-for-BookStore",
+    screenshots: [
+      { src: "./assets/img/Projects_Images/cloud-pos-checkout.webp", alt: "Cashier checkout with branch selection, barcode search, product prices and a walk-in cart" },
+      { src: "./assets/img/Projects_Images/cloud-pos-inventory.webp", alt: "Inventory form and quantities for the Colombo and Kandy branches" },
+      { src: "./assets/img/Projects_Images/cloud-pos-sms.webp", alt: "Text.lk provider settings with controls for enabling SMS and sending invoices automatically" }
+    ]
+  },
   "ai-recruitment-workflow-assistant": {
     tagline: "Private n8n Automation | AI Agent + OCR + Google Workspace",
     description:
@@ -752,7 +781,7 @@ const buildProjectRecord = (card) => {
 
   const config = PROJECT_CONTENT[id] || {};
   const screenshots = ensureArray(config.screenshots)
-    .map((src) => ({ src, alt: `${title} screenshot` }))
+    .map((shot) => typeof shot === "string" ? { src: shot, alt: `${title} screenshot` } : shot)
     .filter((shot) => shot.src);
   if (!screenshots.length && image?.src) {
     screenshots.push(image);
