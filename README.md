@@ -1,6 +1,6 @@
 # Asardeen Portfolio
 
-Personal portfolio website for **Asardeen Azees** (Software Engineer and AI Automation Engineer), built as a modern, responsive static site.
+Personal portfolio of **Asardeen Azees**, a software engineer working on full-stack applications, AI agents, cloud automation, and software quality.
 
 ## Live Site
 
