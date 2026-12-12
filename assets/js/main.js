@@ -212,6 +212,29 @@ const slugify = (value) =>
     .replace(/\s+/g, "-");
 
 const PROJECT_CONTENT = {
+  "weather-comfort": {
+    github: "https://github.com/AsardeenAzees/weather-comfort-app",
+    status: "Source available on GitHub",
+    badges: ["Full-stack", "Weather analytics"],
+    description:
+      "The Express backend retrieves current conditions from OpenWeatherMap and calculates a Comfort Index from temperature, humidity, wind speed, cloudiness and visibility. The React dashboard ranks cities by score and shows the weather readings and five-day temperature trend for each one.",
+    problem:
+      "Two cities with the same temperature can feel different. A weighted score makes their conditions easier to compare, while the underlying readings show what contributed to each ranking.",
+    features: [
+      "Search cities and filter rankings by weather condition or minimum comfort score.",
+      "Compare city forecasts in a responsive dashboard with light and dark themes.",
+      "Sign in through Auth0 with authenticator-based MFA. The REST API validates access tokens.",
+      "Cache weather and forecast responses on the server to reduce repeat requests to OpenWeatherMap.",
+      "Check scoring weights and the 0–100 score range with backend unit tests."
+    ],
+    role: "Built the React dashboard, Express API and Comfort Index calculation for this personal project.",
+    screenshots: [
+      { src: "./assets/img/Projects_Images/weather-comfort-dashboard-dark.png", alt: "Dark dashboard ranking ten cities by Comfort Index, with London first at 80 out of 100" },
+      { src: "./assets/img/Projects_Images/weather-comfort-dashboard-light.png", alt: "Light dashboard showing city filters, weather readings and five-day temperature charts" },
+      { src: "./assets/img/Projects_Images/weather-comfort-sign-in.png", alt: "Weather Comfort welcome screen with the sign-in button for accessing city rankings" },
+      { src: "./assets/img/Projects_Images/weather-comfort-mfa.png", alt: "Auth0 authenticator enrollment screen with the QR code hidden and a field for a one-time code" }
+    ]
+  },
   "cloud-pos": {
     description:
       "Cashiers can scan a barcode, take a cash payment and print a thermal or A4 receipt. Managers use the same sales and stock records to review branch performance and export reports.",
