@@ -302,8 +302,9 @@ const PROJECT_CONTENT = {
     role:
       "I built the semantic model, query validation and responsive Recharts dashboard. I tested IPL facts, SQL rejection, CSV downloads, history and light and dark mobile layouts using Vitest and Playwright in GitHub Actions.",
     skills: "Natural language processing (NLP), text-to-SQL, AST parsing, database security, data visualization and CI/CD.",
-    keywords: "artificial intelligence LLM NLP-to-SQL SQL generation CSV processing QA automation DevOps Vercel React",
-    status: "Source available · Screenshots from a local run with IPL data",
+    keywords: "artificial intelligence LLM NLP-to-SQL SQL generation CSV processing QA automation DevOps Cloudflare Workers React",
+    status: "Live demo and source available · Screenshots from a local run with IPL data",
+    liveLabel: "Live demo",
     additionalScreenshots: [
       { src: "./assets/img/Projects_Images/querypilot-dashboard.png", alt: "English question comparing Kohli and Dhoni by runs, with the result table and chart" },
       { src: "./assets/img/Projects_Images/querypilot-mobile.png", portrait: true, alt: "Mobile dashboard in dark mode showing IPL seasons, matches, deliveries and players" }
