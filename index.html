@@ -626,7 +626,58 @@
           <h2>Projects</h2>
         </div>
 
-        <div class="project-grid">
+        <div class="project-search" role="search" aria-label="Projects" hidden>
+          <div class="project-search-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+            <input type="search" id="project-search" aria-label="Search projects by name, technology or skill"
+              aria-controls="project-grid" placeholder="Search by name, tech or skill" autocomplete="off">
+            <button id="project-search-clear" type="button" aria-label="Clear project search" hidden>Clear</button>
+          </div>
+          <span id="project-count" role="status" aria-atomic="true"></span>
+        </div>
+
+        <div class="project-empty card" id="project-empty" hidden>
+          <h3>No matching projects</h3>
+          <p>Try a broader term like React or automation.</p>
+          <button type="button" class="btn btn-secondary">Show all projects</button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card project-card--featured card reveal"
+            data-project-id="bookshop-whatsapp-inventory-automation-agent">
+            <div class="project-media">
+              <span class="project-badge">Latest</span>
+              <img src="./assets/img/Projects_Images/bookshop-whatsapp-agent.png"
+                alt="n8n workflow connecting WhatsApp messages to inventory lookup and order logging in Google Sheets"
+                width="1912" height="859" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3>Bookshop WhatsApp Inventory Automation Agent</h3>
+              <p class="project-meta">AI Automation Engineer | n8n Workflow Developer</p>
+              <div class="project-body">
+                <p>A customer-facing WhatsApp automation system for bookshops that lets customers check book
+                  availability, price, stock, reserve books, request COD orders, and receive stock alerts in a
+                  simple English/Tamil chat flow.</p>
+                <p>Built with n8n, WhatsApp Cloud API, Google Sheets, and custom JavaScript logic.</p>
+              </div>
+              <div class="tag-list">
+                <span>n8n</span><span>WhatsApp Cloud API</span><span>Google Sheets</span><span>JavaScript</span>
+                <span>Webhook Automation</span><span>Inventory Automation</span><span>Customer Support Bot</span>
+                <span>Tamil + English UX</span><span>Order Management</span><span>Fuzzy Search</span>
+                <span>Business Process Automation</span>
+              </div>
+              <div class="project-actions">
+                <a class="link-pill" href="mailto:azeesasardeen@gmail.com?subject=Bookshop%20WhatsApp%20workflow%20demo%20request"
+                  aria-label="Request a private demo of the bookshop workflow by email">
+                  <i class="bx bx-envelope" aria-hidden="true"></i> Private demo</a>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card project-card--featured card reveal" data-project-id="cloud-pos">
             <div class="project-media">
               <span class="project-badge">Latest</span>
@@ -691,39 +742,111 @@
             </div>
           </article>
 
-          <article class="project-card project-card--featured card reveal"
-            data-project-id="bookshop-whatsapp-inventory-automation-agent">
+          <article class="project-card card reveal" data-project-id="karuna">
             <div class="project-media">
-              <span class="project-badge">Latest</span>
-              <img src="./assets/img/Projects_Images/bookshop-whatsapp-agent.png"
-                alt="Bookshop WhatsApp inventory automation workflow preview" width="800" height="500" loading="lazy">
+              <img src="./assets/img/Projects_Images/karuna-home.jpg"
+                alt="Karuna homepage with district search and categories for goods, services and volunteer time"
+                width="1360" height="694" loading="lazy">
             </div>
             <div class="project-content">
-              <h3>Bookshop WhatsApp Inventory Automation Agent - N8N</h3>
-              <p class="project-meta">AI Automation Engineer | n8n Workflow Developer</p>
+              <h3>Karuna</h3>
+              <p class="project-meta">Full-stack development · Social impact</p>
               <div class="project-body">
-                <p>
-                  Customer-facing WhatsApp automation for bookshops: availability, pricing, stock, reservations,
-                  COD requests, and stock alerts through a simple English/Tamil chat flow.
-                </p>
-                <details class="project-details">
-                  <summary>Business automation scope</summary>
-                  <div class="project-details-body">
-                    <p><strong>Workflow:</strong> WhatsApp Cloud API trigger, n8n orchestration, Google Sheets inventory
-                      lookup, and custom JavaScript intent handling.</p>
-                    <p><strong>Business value:</strong> reduces repeated staff replies while still keeping staff
-                      confirmation for reservations, COD, and delivery-sensitive actions.</p>
-                  </div>
-                </details>
+                <p>Track offers of goods and volunteer time across Sri Lanka, from review to delivery.
+                  Preview only. Posting is disabled and no funds change hands.</p>
               </div>
               <div class="tag-list">
-                <span>n8n</span><span>WhatsApp Cloud API</span><span>Google
-                  Sheets</span><span>JavaScript</span><span>Webhook Automation</span><span>Inventory
-                  Automation</span><span>Customer Support Bot</span><span>Tamil + English UX</span><span>Order
-                  Management</span><span>Fuzzy Search</span><span>Business Process Automation</span>
+                <span>React</span><span>TypeScript</span><span>Supabase</span>
+                <span>PostgreSQL</span><span>Playwright</span><span>GitHub Actions</span>
               </div>
               <div class="project-actions">
-                <span class="link-pill link-pill--muted">Workflow demo: Private demo</span>
+                <a class="link-pill" href="https://donation-web-app.azeesasardeen.workers.dev/"
+                  target="_blank" rel="noopener noreferrer" aria-label="Live preview for Karuna (opens in a new tab)">
+                  <i class="bx bx-link-external" aria-hidden="true"></i> Live preview</a>
+                <a class="link-pill" href="https://github.com/AsardeenAzees/Donation-Web-App"
+                  target="_blank" rel="noopener noreferrer" aria-label="GitHub for Karuna (opens in a new tab)">
+                  <i class="bx bxl-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal" data-project-id="imagepure">
+            <div class="project-media">
+              <picture>
+                <source media="not all" srcset="./assets/img/Projects_Images/imagepure-workspace-dark.png">
+                <img src="./assets/img/Projects_Images/imagepure-workspace-light.png"
+                  alt="ImagePure comparing the metadata and decoded pixels of the original and cleaned Alpine dusk image"
+                  width="1728" height="1295" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-content">
+              <h3>ImagePure</h3>
+              <p class="project-meta">Privacy engineering · Image processing</p>
+              <div class="project-body">
+                <p>Remove selected photo metadata in your browser. Verify the exported copy against the
+                  original and review any protected fields that remain.</p>
+              </div>
+              <div class="tag-list">
+                <span>React</span><span>TypeScript</span><span>Web Workers</span>
+                <span>EXIF</span><span>Vitest</span><span>Playwright</span>
+              </div>
+              <div class="project-actions">
+                <a class="link-pill" href="https://imagepure.stuedio.workers.dev/"
+                  target="_blank" rel="noopener noreferrer" aria-label="Live demo for ImagePure (opens in a new tab)">
+                  <i class="bx bx-link-external" aria-hidden="true"></i> Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal" data-project-id="genzora-studios">
+            <div class="project-media">
+              <img src="./assets/img/Projects_Images/genzora-homepage.jpg"
+                alt="GENZORA Studios homepage with a fisherman silhouetted against golden water and five photo choices"
+                width="1440" height="810" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3>GENZORA Studios</h3>
+              <p class="project-meta">Creative technology · Photography &amp; UI/UX</p>
+              <div class="project-body">
+                <p>Compare eight styles in an interactive gallery. Choose a look and service, then
+                  review a WhatsApp inquiry before sending it.</p>
+              </div>
+              <div class="tag-list">
+                <span>Astro</span><span>TypeScript</span><span>Sharp</span>
+                <span>AVIF</span><span>Accessibility</span><span>Playwright</span>
+              </div>
+              <div class="project-actions">
+                <a class="link-pill" href="https://genzora-studios.azeesasardeen.workers.dev/"
+                  target="_blank" rel="noopener noreferrer" aria-label="Live demo for GENZORA Studios (opens in a new tab)">
+                  <i class="bx bx-link-external" aria-hidden="true"></i> Live demo</a>
+                <a class="link-pill" href="https://github.com/AsardeenAzees/GENZORA-STUDIOS"
+                  target="_blank" rel="noopener noreferrer" aria-label="GitHub for GENZORA Studios (opens in a new tab)">
+                  <i class="bx bxl-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal" data-project-id="querypilot-ai">
+            <div class="project-media">
+              <img src="./assets/img/Projects_Images/querypilot-sql.png"
+                alt="QueryPilot comparing IPL runs for Virat Kohli and MS Dhoni in a table and bar chart above the SQL viewer"
+                width="1200" height="1070" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3>QueryPilot AI</h3>
+              <p class="project-meta">AI engineering · Data analytics</p>
+              <div class="project-body">
+                <p>Ask IPL cricket questions in English. Explore charts and tables, inspect the
+                  validated read-only SQL or export the results as CSV.</p>
+              </div>
+              <div class="tag-list">
+                <span>Next.js</span><span>TypeScript</span><span>Gemini</span>
+                <span>PostgreSQL</span><span>Redis</span><span>Recharts</span>
+              </div>
+              <div class="project-actions">
+                <a class="link-pill" href="https://github.com/AsardeenAzees/QueryPilot-AI---NLP-to-SQL-Data-Analyst"
+                  target="_blank" rel="noopener noreferrer" aria-label="GitHub for QueryPilot AI (opens in a new tab)">
+                  <i class="bx bxl-github" aria-hidden="true"></i> GitHub</a>
               </div>
             </div>
           </article>

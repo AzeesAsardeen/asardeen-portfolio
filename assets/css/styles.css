@@ -1335,6 +1335,96 @@ a.link-pill:hover {
 }
 
 /* ----- Projects ----- */
+#projects,
+.project-modal {
+  --text-muted: color-mix(in srgb, var(--text) 28%, #7b8ba1);
+  --text-subtle: var(--text-muted);
+}
+
+.project-search:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-search-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0.7rem;
+  padding: 0 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  color: var(--primary);
+}
+
+.project-search-field:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+#project-search {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  border: 0;
+  outline: none;
+}
+
+#project-search::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+#project-search::placeholder,
+#project-count {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+#project-count,
+#project-search-clear {
+  font: 600 0.875rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+#project-search-clear {
+  padding: 0.65rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--primary-hover);
+  background: var(--primary-soft);
+  cursor: pointer;
+}
+
+.project-empty {
+  text-align: center;
+}
+
+.project-empty button {
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .project-search:not([hidden]) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+}
+
 .project-grid {
   display: grid;
   gap: 1.25rem;
@@ -1380,9 +1470,11 @@ a.link-pill:hover {
   border-color: var(--border-strong);
 }
 
-.project-card:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--primary) 66%, transparent);
-  outline-offset: 2px;
+#projects .link-pill:focus-visible,
+#project-search-clear:focus-visible,
+.project-modal :is(a, button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .project-card--featured {
@@ -1406,6 +1498,29 @@ a.link-pill:hover {
 
 .project-card[data-project-id="weather-comfort"] .project-media img {
   object-position: center 12%;
+}
+
+.project-media picture {
+  display: block;
+  height: 100%;
+}
+
+.project-card[data-project-id="karuna"] .project-media img,
+.project-card[data-project-id="genzora-studios"] .project-media img {
+  object-position: 18% center;
+}
+
+.project-media picture img {
+  object-position: top;
+}
+
+.project-card[data-project-id="querypilot-ai"] .project-media img {
+  object-position: center 26%;
+}
+
+.project-card[data-project-id="bookshop-whatsapp-inventory-automation-agent"] .project-media img {
+  object-fit: contain;
+  background: #1c1c1c;
 }
 
 .project-card:hover .project-media img {
@@ -1447,12 +1562,12 @@ a.link-pill:hover {
   gap: 0.6rem;
 }
 
-.project-content h3 {
+.project-card .project-content h3 {
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
-  min-height: calc(2 * 1.06rem * 1.25);
+  margin-bottom: 0;
 }
 
 .project-meta {
@@ -1478,6 +1593,10 @@ a.link-pill:hover {
 
 .project-body > p + p {
   margin-top: 0.65rem;
+}
+
+.project-card[data-project-id="bookshop-whatsapp-inventory-automation-agent"] .project-body > p {
+  display: block;
 }
 
 .project-details {
@@ -1534,7 +1653,19 @@ a.link-pill:hover {
   display: none;
 }
 
+.project-card .project-actions {
+  gap: 0.4rem;
+}
+
+.project-card .link-pill {
+  padding-inline: 0.55rem;
+  min-height: 2.375rem;
+  font-family: inherit;
+  line-height: 1.3;
+}
+
 .project-actions .project-open-button {
+  cursor: pointer;
   border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
   background: color-mix(in srgb, var(--primary-soft) 70%, var(--surface));
   color: var(--primary);
@@ -1545,6 +1676,7 @@ a.link-pill:hover {
 }
 
 .project-open-label {
+  flex-basis: 100%;
   color: var(--text-subtle);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1712,6 +1844,14 @@ html.modal-open {
   user-select: none;
 }
 
+@media (min-width: 921px) {
+  .project-slide-scroll .project-slide-portrait {
+    width: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
 .project-slide-empty {
   height: 100%;
   display: grid;
@@ -1849,6 +1989,11 @@ html.modal-open {
   color: var(--text-subtle);
 }
 
+#project-modal-description,
+#project-modal-problem {
+  white-space: pre-line;
+}
+
 .project-modal-section p,
 .project-modal-section li {
   margin-top: 0.5rem;
@@ -1918,10 +2063,6 @@ html.modal-open {
 }
 
 @media (max-width: 560px) {
-  .project-content h3 {
-    min-height: 0;
-  }
-
   .project-body > p {
     -webkit-line-clamp: 5;
   }

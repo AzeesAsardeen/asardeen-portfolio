@@ -101,6 +101,8 @@ const setTheme = (theme) => {
   document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
   localStorage.setItem(THEME_KEY, theme);
   const isDark = theme === "dark";
+  const darkWorkspace = document.querySelector('[data-project-id="imagepure"] source');
+  if (darkWorkspace) darkWorkspace.media = isDark ? "all" : "not all";
   const metaTheme = document.getElementById("theme-color-meta");
   if (metaTheme) {
     metaTheme.setAttribute("content", isDark ? THEME_COLORS.dark : THEME_COLORS.light);
@@ -212,6 +214,101 @@ const slugify = (value) =>
     .replace(/\s+/g, "-");
 
 const PROJECT_CONTENT = {
+  "karuna": {
+    tagline: "Community support across all 25 districts of Sri Lanka.",
+    badges: ["Social impact", "Full-stack development", "QA automation", "DevOps"],
+    description:
+      "Karuna connects people who need goods, professional services or volunteer time with people who can help. Moderators verify the beneficiary first, then review the request and its delivery arrangements. The hosted preview disables public posting and monetary contributions. Karuna handles no funds.",
+    problem:
+      "A school needs ten desks. Two donors each offer seven. When staff accept an offer, a PostgreSQL transaction locks the request and checks the remaining quantity again. Once seven are accepted, the second offer cannot take the total past ten.",
+    features: [
+      "Search by district and contribution category in English, with partial Sinhala and Tamil translations.",
+      "Separate requester, member and moderator permissions with Supabase Auth, staff MFA and row-level security.",
+      "Offer help anonymously, track delivery, confirm receipt and refer disputes to an independent reviewer.",
+      "Process images in Deno Edge Functions and issue short-lived links for protected documents."
+    ],
+    role:
+      "I built the React interface, the two-stage review workflow and the database transactions. I made repeated submissions idempotent and tested concurrent acceptance, network recovery and database restores.",
+    skills: "Vite, Tailwind CSS, i18next, authentication, Vitest, axe accessibility checks and Playwright across three browser engines down to 320px. GitHub Actions runs verification and deployment to Cloudflare Workers.",
+    keywords: "donation volunteering RLS CI/CD integration testing",
+    status: "Preview only · Public posting and payments disabled",
+    liveLabel: "Live preview",
+    additionalScreenshots: [
+      { src: "./assets/img/Projects_Images/karuna-request-review.jpg", alt: "Moderator reviewing the beneficiary, requested quantities and handover arrangements" },
+      { src: "./assets/img/Projects_Images/karuna-donor-offer.jpg", alt: "Donor offering five desk and chair sets and selecting public anonymity" }
+    ]
+  },
+  "imagepure": {
+    tagline: "Inspect, clean and verify image metadata entirely in the browser.",
+    badges: ["Privacy engineering", "Browser tools", "QA automation"],
+    description:
+      "ImagePure shows what a JPEG, PNG or WebP file reveals, from GPS coordinates to author names and private comments. Users choose what to remove and verify a separate copy. The original stays intact and images never leave the device.",
+    problem:
+      "Deleting an entire EXIF block can turn a portrait sideways. The parser protects blocks that may control orientation and flags them for review. Protected or unsupported fields can remain, and file size can limit verification.",
+    features: [
+      "Parse JPEG segments, PNG chunks and WebP containers in TypeScript to remove selected metadata without re-encoding the image.",
+      "Reinspect the exported file and compare decoded RGBA pixels with OffscreenCanvas when supported.",
+      "Queue a batch by drag and drop, cancel or retry individual jobs in Web Workers and download a ZIP with JSZip.",
+      "Cache the app and processing tools with a service worker for offline use. Images and reports stay in memory."
+    ],
+    role:
+      "I wrote the binary parsers and verification pipeline. My Playwright test takes the browser offline, reloads the app, processes 11 PNG files and checks the ZIP contents byte for byte.",
+    skills: "Vite, React Testing Library, malformed file tests, metadata validation, download verification and responsive layout testing.",
+    keywords: "software engineering offline-first metadata removal binary parsing image verification pixel comparison ZIP processing",
+    status: "Live demo · No account or image upload required",
+    liveLabel: "Live demo",
+    additionalScreenshots: [
+      { src: "./assets/img/Projects_Images/imagepure-upload.png", alt: "ImagePure in dark mode with offline support and a drop zone for selecting JPEG, PNG or WebP files for local processing" }
+    ]
+  },
+  "genzora-studios": {
+    tagline: "Choose a photography style by sight and carry it into a WhatsApp inquiry.",
+    badges: ["Web development", "UI/UX engineering", "Creative technology", "QA automation"],
+    description:
+      "Visitors can compare eight styles across nine collections of 50 photographs. The style finder carries their choice into a service inquiry, where they can review the message before opening WhatsApp.",
+    problem:
+      "Clients often know the look they want without knowing the terminology. Visual examples let them show that preference, while configurable focal points keep the subject in frame on small screens.",
+    features: [
+      "Explore the interactive gallery by dragging, turning the focus dial or using the keyboard. CSS transforms map depth and rotation to each print.",
+      "Generate responsive AVIF, WebP and JPEG images at multiple widths with Sharp during Astro static site generation.",
+      "Respect reduced motion and pause animations when a dialog opens or the browser tab is hidden.",
+      "Prepare the inquiry locally without sending it automatically or saving names, locations or free text in browser storage."
+    ],
+    role:
+      "I designed and built the studio site, including the focal-plane interaction and WhatsApp integration. I wrote 40 Vitest tests and 75 Playwright checks covering Chromium, Firefox and WebKit.",
+    skills: "Image optimization, responsive images, CSS animations, touch interaction, axe accessibility testing, slow image loading, clipboard failures, GitHub Actions and Cloudflare Workers deployment validation.",
+    keywords: "web design 3D effects CI/CD DevOps",
+    status: "Live photography portfolio",
+    liveLabel: "Live demo",
+    additionalScreenshots: [
+      { src: "./assets/img/Projects_Images/genzora-focal-plane.jpg", portrait: true, alt: "Mobile focal-plane gallery with a ribbon dancer in focus above the dial" },
+      { src: "./assets/img/Projects_Images/genzora-style-finder.jpg", portrait: true, alt: "Style finder with Cinematic selected and three example photographs" },
+      { src: "./assets/img/Projects_Images/genzora-inquiry.jpg", portrait: true, alt: "Inquiry form carrying the Cinematic style into a portrait session request" }
+    ]
+  },
+  "querypilot-ai": {
+    tagline: "From an English question to a checked SQL query and an IPL cricket chart.",
+    badges: ["AI engineering", "Full-stack development", "Data analytics", "Security engineering"],
+    description:
+      "QueryPilot AI turns questions such as “Compare Virat Kohli and MS Dhoni by runs” into a chart, a table and inspectable SQL. It checks verified local query patterns first and uses Google Gemini structured output when needed.",
+    problem:
+      "Generated SQL is untrusted input. The server parses the PostgreSQL syntax tree, checks tables and columns against the schema and rejects forbidden operations or multiple statements. A read-only role, a 200-row cap and a five-second timeout bound execution.",
+    features: [
+      "Inspect the generated SQL, export a CSV or rerun a question from device-local history without signing in.",
+      "Use Upstash Redis for one-hour result caching and fixed-window rate limiting. Duplicate submissions are blocked and failed requests can be retried.",
+      "Keep Gemini, Neon and Upstash credentials on the server with the Next.js App Router.",
+      "Import UTF-8 delivery records and normalize CP1252 player names in an idempotent CSV pipeline. Verify database aggregates against the source files."
+    ],
+    role:
+      "I built the semantic model, query validation and responsive Recharts dashboard. I tested IPL facts, SQL rejection, CSV downloads, history and light and dark mobile layouts using Vitest and Playwright in GitHub Actions.",
+    skills: "Natural language processing (NLP), text-to-SQL, AST parsing, database security, data visualization and CI/CD.",
+    keywords: "artificial intelligence LLM NLP-to-SQL SQL generation CSV processing QA automation DevOps Vercel React",
+    status: "Source available · Screenshots from a local run with IPL data",
+    additionalScreenshots: [
+      { src: "./assets/img/Projects_Images/querypilot-dashboard.png", alt: "English question comparing Kohli and Dhoni by runs, with the result table and chart" },
+      { src: "./assets/img/Projects_Images/querypilot-mobile.png", portrait: true, alt: "Mobile dashboard in dark mode showing IPL seasons, matches, deliveries and players" }
+    ]
+  },
   "weather-comfort": {
     github: "https://github.com/AsardeenAzees/weather-comfort-app",
     status: "Source available on GitHub",
@@ -320,10 +417,20 @@ const PROJECT_CONTENT = {
   },
   "bookshop-whatsapp-inventory-automation-agent": {
     tagline: "A real-world n8n automation system for small and medium bookshops to manage customer enquiries, stock checks, reservations, and order requests through WhatsApp.",
-    description:
-      "This project is a practical WhatsApp-based business automation system designed for bookshops and local retail shops. The goal is to reduce repeated manual customer replies, make stock information easier to access, and give customers a simple way to check books, prices, availability, reservations, and COD order requests without calling or visiting the shop first. The workflow was built using n8n as the automation engine, WhatsApp Cloud API for messaging, Google Sheets as a lightweight inventory and order database, and custom JavaScript Code nodes for message understanding, reply generation, customer language flow, and business rules.",
-    problem:
-      "Many small shops still handle inventory and customer enquiries manually. Customers repeatedly ask whether a book is available, what the price is, whether the shop can keep one copy, whether delivery is possible, and whether they can be notified when stock returns. This system turns those repeated messages into an automated WhatsApp experience while still keeping staff confirmation for important actions like delivery, COD, and reservations.",
+    description: [
+      "n8n Automation | WhatsApp Business API | Inventory + Customer Messaging System",
+      "This project is a practical WhatsApp-based business automation system designed for bookshops and local retail shops. The goal is to reduce repeated manual customer replies, make stock information easier to access, and give customers a simple way to check books, prices, availability, reservations, and COD order requests without calling or visiting the shop first.",
+      "The workflow was built using n8n as the automation engine, WhatsApp Cloud API for messaging, Google Sheets as a lightweight inventory and order database, and custom JavaScript Code nodes for message understanding, reply generation, customer language flow, and business rules."
+    ].join("\n\n"),
+    problem: [
+      "Many small shops still handle inventory and customer enquiries manually. Customers ask the same questions every day.",
+      "“Is this book available?”",
+      "“What is the price?”",
+      "“Can you keep one copy for me?”",
+      "“Can I order by delivery?”",
+      "“Can you tell me when it comes back in stock?”",
+      "\nThis system turns those repeated messages into an automated WhatsApp experience while still keeping staff confirmation for important actions like delivery, COD, and reservations."
+    ].join("\n"),
     features: [
       "WhatsApp customer chat automation using n8n.",
       "English and Tamil language selection for local customer support.",
@@ -364,11 +471,21 @@ const PROJECT_CONTENT = {
     impact:
       "The system demonstrates how a small local shop can use automation to provide a 24/7 customer enquiry assistant without building a complex full-scale application first. It is lightweight, low-cost, easy to test, and practical for real business use.",
     status: "Private workflow demo available on request",
+    liveLabel: "Request private demo",
     badges: ["Latest", "Automation", "Business system"],
     screenshots: [
-      "./assets/img/Projects_Images/bookshop-whatsapp-agent.png",
-      "./assets/img/Projects_Images/bookshop-whatsapp-agent2.png",
-      "./assets/img/Projects_Images/bookshop-whatsapp-agent3.png"
+      {
+        src: "./assets/img/Projects_Images/bookshop-whatsapp-agent.png",
+        alt: "n8n workflow for WhatsApp messages, inventory lookup and order logging in Google Sheets"
+      },
+      {
+        src: "./assets/img/Projects_Images/bookshop-whatsapp-agent2.png",
+        alt: "WhatsApp language selection and bookshop commands in English and Tamil"
+      },
+      {
+        src: "./assets/img/Projects_Images/bookshop-whatsapp-agent3.png",
+        alt: "WhatsApp book search showing price, stock and an order request"
+      }
     ]
   },
   "ak-hospital-qa-automation": {
@@ -807,12 +924,15 @@ const buildProjectRecord = (card) => {
     .map((shot) => typeof shot === "string" ? { src: shot, alt: `${title} screenshot` } : shot)
     .filter((shot) => shot.src);
   if (!screenshots.length && image?.src) {
-    screenshots.push(image);
+    screenshots.push(image, ...ensureArray(config.additionalScreenshots));
+    const darkSource = card.querySelector("picture source");
+    if (darkSource) screenshots.push({ src: darkSource.srcset, alt: image.alt + " in dark mode", dark: true });
   }
 
   return {
     id,
     title,
+    keywords: [meta, card.querySelector(".project-body")?.textContent, ...techStack, config.keywords].join(" "),
     tagline: config.tagline || meta,
     description: config.description || shortDescription,
     problem: config.problem || "This project focuses on solving practical workflow and delivery challenges with a clean end-to-end approach.",
@@ -841,6 +961,73 @@ const buildProjectRecord = (card) => {
   };
 };
 
+// Keep common technology spellings equivalent while preserving short skills like AI and QA.
+const searchTerms = (text) => text.toLowerCase()
+  .replace(/\b(next|node|express)[. ]js\b/g, "$1js")
+  .replace(/\breact\.?js\b/g, "react")
+  .replace(/\bc#/g, "csharp")
+  .replace(/\buiux\b/g, "ui ux")
+  .replace(/\bfull[ -]?stack\b/g, "fullstack")
+  .replace(/\bci[ /-]?cd\b/g, "ci cd")
+  .replace(/\bts\b/g, "typescript")
+  .replace(/\bjs\b/g, "javascript")
+  .match(/[\p{L}\p{N}]+/gu) || [];
+
+const setupProjectSearch = (records) => {
+  const input = document.getElementById("project-search");
+  const clear = document.getElementById("project-search-clear");
+  const count = document.getElementById("project-count");
+  const empty = document.getElementById("project-empty");
+  if (!input || !clear || !count || !empty) return;
+
+  const index = records.map(({ card, project }) => {
+    const text = [
+      project.title, project.tagline, project.description, project.problem, project.role, project.skills,
+      project.impact, project.keywords, ...project.badges, ...project.stack, ...project.features,
+      ...project.technicalWorkflow, ...project.businessValue
+    ].join(" ");
+    const words = new Set(searchTerms(text));
+    if (words.has("ml")) words.add("machine").add("learning");
+    if (words.has("ai")) words.add("artificial").add("intelligence");
+    if (words.has("playwright")) words.add("browser").add("automation").add("qa");
+    if (words.has("devops") || (words.has("github") && words.has("actions"))) {
+      words.add("devops").add("ci").add("cd");
+    }
+    return { card, words, text: " " + [...words].join(" ") };
+  });
+
+  const exactSkills = new Set(["ai", "ml", "qa", "ci", "cd", "ui", "ux", "java"]);
+  const filterProjects = () => {
+    const terms = searchTerms(input.value);
+    let matches = 0;
+    for (const { card, words, text } of index) {
+      const hidden = !terms.every((term) => {
+        if (exactSkills.has(term)) return words.has(term);
+        return text.includes(term.length < 3 ? " " + term : term);
+      });
+      if (card.hidden !== hidden) card.hidden = hidden;
+      if (!hidden) matches++;
+    }
+    clear.hidden = !input.value;
+    empty.hidden = matches !== 0;
+    count.textContent = terms.length ? `${matches} of ${index.length} projects` : `${index.length} projects`;
+  };
+
+  const reset = () => {
+    input.value = "";
+    filterProjects();
+    input.focus();
+  };
+  input.addEventListener("input", filterProjects);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.isComposing) reset();
+  });
+  clear.addEventListener("click", reset);
+  empty.querySelector("button").addEventListener("click", reset);
+  input.closest(".project-search").hidden = false;
+  filterProjects();
+};
+
 const createTagChip = (value) => {
   const span = document.createElement("span");
   span.textContent = value;
@@ -852,8 +1039,12 @@ const createLinkPill = (label, href, iconClass) => {
   const anchor = document.createElement("a");
   anchor.className = "link-pill";
   anchor.href = href;
-  anchor.target = "_blank";
-  anchor.rel = "noopener noreferrer";
+  if (href.startsWith("mailto:")) {
+    iconClass = "bx bx-envelope";
+  } else {
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
   anchor.innerHTML = `<i class="${iconClass}" aria-hidden="true"></i> ${label}`;
   return anchor;
 };
@@ -920,7 +1111,7 @@ const setModalSlide = (index) => {
 
 const startModalAutoplay = () => {
   stopModalAutoplay();
-  if (getRenderedSlideCount() <= 1) return;
+  if (getRenderedSlideCount() <= 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   modalAutoSlideId = window.setInterval(() => {
     setModalSlide(modalSlideIndex + 1);
   }, 4200);
@@ -929,7 +1120,9 @@ const startModalAutoplay = () => {
 const renderProjectSlider = (project) => {
   if (!projectSlider || !projectSliderDots || !projectSliderPrev || !projectSliderNext || !projectSliderNav) return;
 
-  const shots = project.screenshots.length > 0 ? project.screenshots : [];
+  const shots = body.dataset.theme === "dark" && project.screenshots.some((shot) => shot.dark)
+    ? [...project.screenshots].reverse()
+    : project.screenshots;
   modalSlideIndex = 0;
 
   if (!shots.length) {
@@ -954,7 +1147,7 @@ const renderProjectSlider = (project) => {
       (shot, index) => `
         <figure class="project-slide${index === 0 ? " is-active" : ""}" aria-hidden="${index === 0 ? "false" : "true"}">
           <div class="project-slide-scroll" role="region" aria-label="Screenshot — scroll to see full image">
-            <img src="${shot.src}" alt="${shot.alt}" draggable="false">
+            <img src="${shot.src}" alt="${shot.alt}" class="${shot.portrait ? "project-slide-portrait" : ""}" draggable="false">
           </div>
         </figure>
       `
@@ -1103,6 +1296,7 @@ const openProjectModal = (project) => {
   }
 
   renderProjectSlider(project);
+  projectModal.querySelector(".project-modal-content").scrollTop = 0;
 
   body.classList.add("modal-open");
   document.documentElement.classList.add("modal-open");
@@ -1118,23 +1312,17 @@ const openProjectModal = (project) => {
 };
 
 if (projectCards.length && projectModal) {
-  const projectRecords = new Map();
-
-  projectCards.forEach((card) => {
+  const projectRecords = projectCards.map((card) => {
     const record = buildProjectRecord(card);
-    projectRecords.set(record.id, record);
     card.dataset.projectId = record.id;
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-haspopup", "dialog");
-    card.setAttribute("aria-label", `Open project details for ${record.title}`);
-
     const actions = card.querySelector(".project-actions");
     if (actions && !actions.querySelector(".project-open-button")) {
       const button = document.createElement("button");
       button.className = "link-pill project-open-button";
       button.type = "button";
-      button.innerHTML = '<i class="bx bx-expand-alt"></i> View details';
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", `View details for ${record.title}`);
+      button.innerHTML = '<i class="bx bx-expand-alt" aria-hidden="true"></i> View details';
       actions.prepend(button);
 
       const label = document.createElement("span");
@@ -1144,25 +1332,13 @@ if (projectCards.length && projectModal) {
     }
 
     card.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof HTMLElement)) return;
-      if (target.closest(".project-details")) return;
-      if (target.closest("a")) {
-        event.preventDefault();
-      }
-      const id = card.dataset.projectId || "";
-      const project = projectRecords.get(id);
-      if (project) openProjectModal(project);
+      if (event.target.closest(".project-details, a")) return;
+      actions?.querySelector(".project-open-button")?.focus({ preventScroll: true });
+      openProjectModal(record);
     });
-
-    card.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      const id = card.dataset.projectId || "";
-      const project = projectRecords.get(id);
-      if (project) openProjectModal(project);
-    });
+    return { card, project: record };
   });
+  setupProjectSearch(projectRecords);
 
   projectModal.addEventListener("click", (event) => {
     const target = event.target;
